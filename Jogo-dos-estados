@@ -1,0 +1,38 @@
+contagem_acertos = 0
+contagem_erros = 0
+total_perguntas = 0
+
+capitais = {
+'Brasil': 'Brasilia',
+'Uruguai': 'Montevideo',
+'Argentina': 'Buenos Aires',
+'Colombia': 'Bogota',
+'Inglaterra': 'Londres',
+'França': 'Paris',
+'Espanha': 'Madrid',
+'Marrocos': 'Rabat',
+'Chile': 'Santiago',
+'Peru': 'Lima'
+}
+
+for jogo in range(1):
+    for pais in capitais:
+        resposta = input(f'A capital de {pais} é: ')
+        if resposta.strip().lower() == capitais[pais].lower():
+            print('Correta resposta!')
+            contagem_acertos += 1
+            total_perguntas += 1
+        else:
+            print('Resposta errada!')
+            contagem_erros += 1
+            total_perguntas += 1
+        print('Deseja continuar? S para N')
+        opt = input('Escolha uma opção (S/N)')
+        if opt != 's' and opt != 'n':
+            print("Opção invalida!")
+            print(f'Fim do jogo!')
+            break
+        if opt == 'n':
+            break
+    print(f"""Seu total de acertos foi de {contagem_acertos} acertos de {total_perguntas} questões
+    \nSua media é de {(contagem_acertos/total_perguntas) * 100}%""")
